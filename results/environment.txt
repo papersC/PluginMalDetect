@@ -1,0 +1,7 @@
+python 3.13.5
+platform Linux-6.12.115+-x86_64-with-glibc2.41
+processor 
+scikit-learn 1.7.2
+lightgbm 4.6.0
+numpy 2.3.4
+pandas 2.3.3

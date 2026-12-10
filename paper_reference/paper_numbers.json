@@ -1,0 +1,401 @@
+{
+ "rf": {
+  "accuracy": {
+   "all": 0.9999,
+   "psxview": 0.8233,
+   "handles": 0.9994,
+   "svcscan": 0.9992,
+   "ldrmodules": 0.9961,
+   "pslist": 0.9984,
+   "malfind": 0.9802,
+   "callbacks": 0.8146,
+   "dlllist": 0.997,
+   "modules": 0.5235
+  },
+  "precision": {
+   "all": 0.9998,
+   "psxview": 0.8312,
+   "handles": 0.9995,
+   "svcscan": 0.9995,
+   "ldrmodules": 0.9958,
+   "pslist": 0.9986,
+   "malfind": 0.9768,
+   "callbacks": 0.7754,
+   "dlllist": 0.9983,
+   "modules": 0.8102
+  },
+  "recall": {
+   "all": 1.0,
+   "psxview": 0.8112,
+   "handles": 0.9992,
+   "svcscan": 0.9989,
+   "ldrmodules": 0.9965,
+   "pslist": 0.9982,
+   "malfind": 0.9837,
+   "callbacks": 0.8858,
+   "dlllist": 0.9957,
+   "modules": 0.0612
+  },
+  "f1": {
+   "all": 0.9999,
+   "psxview": 0.8211,
+   "handles": 0.9994,
+   "svcscan": 0.9992,
+   "ldrmodules": 0.9961,
+   "pslist": 0.9984,
+   "malfind": 0.9803,
+   "callbacks": 0.8269,
+   "dlllist": 0.997,
+   "modules": 0.1138
+  },
+  "latency_p90_ms": {
+   "all": 31.25,
+   "psxview": 31.72,
+   "handles": 33.07,
+   "ldrmodules": 31.83,
+   "pslist": 30.94,
+   "malfind": 34.51,
+   "callbacks": 32.32,
+   "dlllist": 31.88,
+   "modules": 32.22,
+   "svcscan": 35.56
+  },
+  "model_size_mb": {
+   "all": 0.1677,
+   "psxview": 0.5563,
+   "handles": 0.2201,
+   "ldrmodules": 0.3865,
+   "pslist": 0.3167,
+   "malfind": 0.1836,
+   "callbacks": 0.0308,
+   "dlllist": 0.3644,
+   "modules": 0.0161,
+   "svcscan": 0.1077
+  },
+  "confusion": {
+   "all": {
+    "TN": 8788,
+    "FP": 2,
+    "FN": 0,
+    "TP": 8789
+   },
+   "psxview": {
+    "TN": 7342,
+    "FP": 1448,
+    "FN": 1659,
+    "TP": 7130
+   },
+   "handles": {
+    "TN": 8786,
+    "FP": 4,
+    "FN": 7,
+    "TP": 8782
+   },
+   "svcscan": {
+    "TN": 8786,
+    "FP": 4,
+    "FN": 10,
+    "TP": 8779
+   },
+   "ldrmodules": {
+    "TN": 8753,
+    "FP": 37,
+    "FN": 31,
+    "TP": 8758
+   },
+   "pslist": {
+    "TN": 8778,
+    "FP": 12,
+    "FN": 16,
+    "TP": 8773
+   },
+   "malfind": {
+    "TN": 8585,
+    "FP": 205,
+    "FN": 143,
+    "TP": 8646
+   },
+   "callbacks": {
+    "TN": 6535,
+    "FP": 2255,
+    "FN": 1004,
+    "TP": 7785
+   },
+   "dlllist": {
+    "TN": 8775,
+    "FP": 15,
+    "FN": 38,
+    "TP": 8751
+   },
+   "modules": {
+    "TN": 8664,
+    "FP": 126,
+    "FN": 8251,
+    "TP": 538
+   }
+  },
+  "structure": {
+   "all": {
+    "total_nodes": 2076.0,
+    "nodes_per_tree": 69.2,
+    "tree_depth": 8.0
+   },
+   "psxview": {
+    "total_nodes": 7170.0,
+    "nodes_per_tree": 239.0,
+    "tree_depth": 8.0
+   },
+   "handles": {
+    "total_nodes": 2764.0,
+    "nodes_per_tree": 92.13,
+    "tree_depth": 8.0
+   },
+   "svcscan": {
+    "total_nodes": 1290.0,
+    "nodes_per_tree": 43.0,
+    "tree_depth": 7.73
+   },
+   "ldrmodules": {
+    "total_nodes": 4946.0,
+    "nodes_per_tree": 164.87,
+    "tree_depth": 8.0
+   },
+   "pslist": {
+    "total_nodes": 4030.0,
+    "nodes_per_tree": 134.33,
+    "tree_depth": 8.0
+   },
+   "malfind": {
+    "total_nodes": 2284.0,
+    "nodes_per_tree": 76.13,
+    "tree_depth": 8.0
+   },
+   "callbacks": {
+    "total_nodes": 282.0,
+    "nodes_per_tree": 9.4,
+    "tree_depth": 3.8
+   },
+   "dlllist": {
+    "total_nodes": 4656.0,
+    "nodes_per_tree": 155.2,
+    "tree_depth": 8.0
+   },
+   "modules": {
+    "total_nodes": 90.0,
+    "nodes_per_tree": 3.0,
+    "tree_depth": 1.0
+   }
+  }
+ },
+ "lgbm": {
+  "accuracy": {
+   "all": 0.9997,
+   "psxview": 0.8226,
+   "handles": 0.9983,
+   "svcscan": 0.9989,
+   "ldrmodules": 0.9963,
+   "pslist": 0.9974,
+   "malfind": 0.9826,
+   "callbacks": 0.8146,
+   "dlllist": 0.9961,
+   "modules": 0.5235
+  },
+  "precision": {
+   "all": 0.9995,
+   "psxview": 0.8352,
+   "handles": 0.999,
+   "svcscan": 0.9991,
+   "ldrmodules": 0.9966,
+   "pslist": 0.9983,
+   "malfind": 0.9753,
+   "callbacks": 0.7754,
+   "dlllist": 0.9977,
+   "modules": 0.8102
+  },
+  "recall": {
+   "all": 0.9998,
+   "psxview": 0.8038,
+   "handles": 0.9976,
+   "svcscan": 0.9987,
+   "ldrmodules": 0.996,
+   "pslist": 0.9966,
+   "malfind": 0.9902,
+   "callbacks": 0.8858,
+   "dlllist": 0.9945,
+   "modules": 0.0612
+  },
+  "f1": {
+   "all": 0.9997,
+   "psxview": 0.8192,
+   "handles": 0.9983,
+   "svcscan": 0.9989,
+   "ldrmodules": 0.9963,
+   "pslist": 0.9974,
+   "malfind": 0.9827,
+   "callbacks": 0.8269,
+   "dlllist": 0.9961,
+   "modules": 0.1138
+  },
+  "latency_p90_ms": {
+   "all": 8.35,
+   "psxview": 7.65,
+   "handles": 8.51,
+   "ldrmodules": 7.33,
+   "pslist": 7.03,
+   "malfind": 7.33,
+   "callbacks": 8.26,
+   "dlllist": 7.45,
+   "modules": 6.87,
+   "svcscan": 7.48
+  },
+  "model_size_mb": {
+   "all": 0.1029,
+   "psxview": 0.1053,
+   "handles": 0.1023,
+   "ldrmodules": 0.103,
+   "pslist": 0.1017,
+   "malfind": 0.1025,
+   "callbacks": 0.0219,
+   "dlllist": 0.1013,
+   "modules": 0.0151,
+   "svcscan": 0.0888
+  },
+  "confusion": {
+   "all": {
+    "TN": 8786,
+    "FP": 4,
+    "FN": 2,
+    "TP": 8787
+   },
+   "psxview": {
+    "TN": 7396,
+    "FP": 1394,
+    "FN": 1724,
+    "TP": 7065
+   },
+   "handles": {
+    "TN": 8781,
+    "FP": 9,
+    "FN": 21,
+    "TP": 8768
+   },
+   "svcscan": {
+    "TN": 8782,
+    "FP": 8,
+    "FN": 11,
+    "TP": 8778
+   },
+   "ldrmodules": {
+    "TN": 8760,
+    "FP": 30,
+    "FN": 35,
+    "TP": 8754
+   },
+   "pslist": {
+    "TN": 8775,
+    "FP": 15,
+    "FN": 30,
+    "TP": 8759
+   },
+   "malfind": {
+    "TN": 8570,
+    "FP": 220,
+    "FN": 86,
+    "TP": 8703
+   },
+   "callbacks": {
+    "TN": 6535,
+    "FP": 2255,
+    "FN": 1004,
+    "TP": 7785
+   },
+   "dlllist": {
+    "TN": 8770,
+    "FP": 20,
+    "FN": 48,
+    "TP": 8741
+   },
+   "modules": {
+    "TN": 8664,
+    "FP": 126,
+    "FN": 8251,
+    "TP": 538
+   }
+  },
+  "structure": {
+   "all": {
+    "total_nodes": 1756.0,
+    "nodes_per_tree": 58.53,
+    "tree_depth": 7.93
+   },
+   "psxview": {
+    "total_nodes": 1830.0,
+    "nodes_per_tree": 61.0,
+    "tree_depth": 8.0
+   },
+   "handles": {
+    "total_nodes": 1830.0,
+    "nodes_per_tree": 61.0,
+    "tree_depth": 7.83
+   },
+   "svcscan": {
+    "total_nodes": 1524.0,
+    "nodes_per_tree": 50.8,
+    "tree_depth": 7.47
+   },
+   "ldrmodules": {
+    "total_nodes": 1830.0,
+    "nodes_per_tree": 61.0,
+    "tree_depth": 8.0
+   },
+   "pslist": {
+    "total_nodes": 1830.0,
+    "nodes_per_tree": 61.0,
+    "tree_depth": 8.0
+   },
+   "malfind": {
+    "total_nodes": 1828.0,
+    "nodes_per_tree": 60.93,
+    "tree_depth": 8.0
+   },
+   "callbacks": {
+    "total_nodes": 224.0,
+    "nodes_per_tree": 7.47,
+    "tree_depth": 2.6
+   },
+   "dlllist": {
+    "total_nodes": 1830.0,
+    "nodes_per_tree": 61.0,
+    "tree_depth": 8.0
+   },
+   "modules": {
+    "total_nodes": 90.0,
+    "nodes_per_tree": 3.0,
+    "tree_depth": 1.0
+   }
+  }
+ },
+ "variability_reported": {
+  "rf": {
+   "psxview": [
+    0.8259,
+    0.0039
+   ],
+   "svcscan": [
+    0.999,
+    0.0002
+   ]
+  },
+  "lgbm": {
+   "psxview": [
+    0.8389,
+    0.0025
+   ],
+   "svcscan": [
+    0.999,
+    0.0002
+   ]
+  },
+  "max_std": 0.004
+ }
+}
