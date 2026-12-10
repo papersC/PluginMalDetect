@@ -31,9 +31,12 @@ This runs, in order:
 |---|---|
 | `scripts/run_experiments.py` | `results/main_results.csv`: all 20 models (2 algorithms x 10 feature sets), stratified 70:30 split, seed 42 |
 | `scripts/run_variability.py` | `results/variability_*.csv`: accuracy mean/std over ten further splits (seeds 0-9) |
-| `scripts/make_tables.py` | `results/tables/`: confusion-matrix and tree-structure tables (LaTeX) and pgfplots coordinates for the inline figures |
+| `scripts/make_tables.py` | `results/tables/`: the four LaTeX tables (confusion matrices, tree structure) and `pgfplots_coordinates.txt`, the exact values plotted in the paper's inline pgfplots figures |
 | `scripts/make_figures.py` | `results/figures/`: detection, latency, model-size and total-node bar charts for both algorithms, and the `dlllist` scatter plot |
-| `scripts/compare_with_paper.py` | `results/comparison.{csv,md}`: reproduced vs reported numbers |
+| `scripts/compare_with_paper.py` | `results/comparison.{csv,md}`: reproduced numbers vs those in the earlier draft (`paper_reference/paper_numbers.json`) |
+
+To verify that a manuscript contains exactly these tables and plotted values: `python scripts/check_paper.py path/to/main.tex`.
+The scatter plot `dll_2d.pdf` shows raw dataset values and is unaffected by the experiments.
 
 The full run takes about 2 minutes on a laptop CPU.
 
@@ -43,8 +46,10 @@ The full run takes about 2 minutes on a laptop CPU.
 * `RandomForestClassifier(n_estimators=30, max_depth=8, random_state=42)`.
 * `LGBMClassifier(n_estimators=30, max_depth=8, random_state=42)` (other parameters default).
 * Metrics: accuracy, precision, recall, F1 (malware = positive class), confusion matrix.
-* Latency: each of 100 runs (after 5 warm-up runs) predicts the whole test set; the p90 over runs is reported,
-  both per sample (paper Eq. 3) and for the whole test set. Latency depends on hardware.
+* Latency (paper Eq. 3): each of 100 runs (after 5 warm-up runs) predicts the whole test set (17,579 rows) in one call;
+  the reported value is the p90 over runs of the elapsed time in ms (`latency_p90_ms_batch`; divide by 17,579 for
+  the per-sample value, also stored). RF prediction uses one thread, LightGBM its default thread count.
+  Latency depends on hardware and load; absolute values and ratios vary between machines and runs.
 * Model size: `len(pickle.dumps(model)) / 1e6` MB.
 * Tree structure: total nodes, mean nodes per tree, mean tree depth.
 
@@ -53,7 +58,7 @@ The full run takes about 2 minutes on a laptop CPU.
 ```
 src/pluginmaldetect/   features.py (plugin -> feature mapping), data.py, models.py, metrics.py, experiment.py
 scripts/               experiment, table, figure and comparison scripts; download_data.sh
-paper_reference/       numbers reported in the paper, used by compare_with_paper.py
+paper_reference/       numbers in the earlier draft of the paper, used by compare_with_paper.py
 data/                  place Obfuscated-MalMem2022.csv here (not committed)
 results/               generated outputs
 ```

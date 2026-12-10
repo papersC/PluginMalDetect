@@ -20,8 +20,8 @@ def detection(y_true, y_pred):
 def latency(model, X, runs=100, warmup=5):
     """Paper Eq. (3): t_i = (T_end - T_start) / N * 1000 for run i, reported as the 90th percentile.
 
-    Each run predicts the whole test set (N rows). Also returns the p90 of the whole-batch
-    time in ms, which is what the paper's plotted values appear to correspond to.
+    Each run predicts the whole test set (N rows) in one call. Returns the p90 over runs of the
+    whole-batch time in ms (the value plotted in the paper) and the p90 per sample (that time / N).
     """
     for _ in range(warmup):
         model.predict(X)
